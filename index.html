@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Inventory Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="material-icons">inventory</i>
+                <h1>IMS Prototype</h1>
+            </div>
+            <div class="business-name">Small Retail Business</div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container nav-links">
+            <button class="nav-btn active" data-page="dashboard"><i class="material-icons">dashboard</i> Dashboard</button>
+            <button class="nav-btn" data-page="products"><i class="material-icons">category</i> Products</button>
+            <button class="nav-btn" data-page="suppliers"><i class="material-icons">people</i> Suppliers</button>
+            <button class="nav-btn" data-page="purchase"><i class="material-icons">shopping_cart</i> Purchase</button>
+            <button class="nav-btn" data-page="sales"><i class="material-icons">paid</i> Sales</button>
+            <button class="nav-btn" data-page="reports"><i class="material-icons">analytics</i> Reports</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="dashboard" class="page-content active">
+            <h2>📊 Dashboard Overview</h2>
+            <div class="dashboard-stats grid-layout">
+                <div class="stat-card">
+                    <div class="icon-box bg-blue"><i class="material-icons">inventory_2</i></div>
+                    <div class="stat-info">
+                        <p class="stat-label">Total Products</p>
+                        <p class="stat-value" id="stat-total-products">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-box bg-green"><i class="material-icons">attach_money</i></div>
+                    <div class="stat-info">
+                        <p class="stat-label">Total Stock Value</p>
+                        <p class="stat-value" id="stat-stock-value">$0.00</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-box bg-purple"><i class="material-icons">trending_up</i></div>
+                    <div class="stat-info">
+                        <p class="stat-label">Recent Sales</p>
+                        <p class="stat-value" id="stat-recent-sales">$0.00</p>
+                    </div>
+                </div>
+                <div class="stat-card low-stock-alert">
+                    <div class="icon-box bg-red"><i class="material-icons">warning</i></div>
+                    <div class="stat-info">
+                        <p class="stat-label">Low Stock Alerts</p>
+                        <p class="stat-value" id="stat-low-stock-count">0</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-section">
+                <h3>Low Stock Items (Action Required!)</h3>
+                <div id="low-stock-list" class="report-table-container">
+                    <p class="no-data">No low stock items found.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h3>Recent Sales</h3>
+                <div id="recent-sales-list" class="report-table-container">
+                    <p class="no-data">No recent sales recorded.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="page-content">
+            <h2>📦 Product Management</h2>
+            <div class="controls-bar">
+                <div class="search-filter-sort">
+                    <input type="text" id="product-search" placeholder="Search by Name or SKU">
+                    <select id="product-filter-category">
+                        <option value="all">All Categories</option>
+                        </select>
+                    <select id="product-sort">
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="quantity-desc">Quantity (High to Low)</option>
+                        <option value="price-asc">Price (Low to High)</option>
+                    </select>
+                </div>
+                <button id="add-product-btn" class="action-btn primary-btn"><i class="material-icons">add</i> Add Product</button>
+            </div>
+            <div id="product-list" class="main-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>SKU</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Qty</th>
+                            <th>Sale Price</th>
+                            <th>Supplier</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="suppliers" class="page-content">
+            <h2>👥 Supplier Management</h2>
+            <div class="controls-bar">
+                <button id="add-supplier-btn" class="action-btn primary-btn"><i class="material-icons">add</i> Add Supplier</button>
+            </div>
+            <div id="supplier-list" class="grid-layout supplier-grid">
+                </div>
+        </section>
+
+        <section id="purchase" class="page-content">
+            <h2>🛒 Record Incoming Stock</h2>
+            <div class="controls-bar">
+                <button id="record-purchase-btn" class="action-btn primary-btn"><i class="material-icons">add_shopping_cart</i> Record Purchase</button>
+            </div>
+            <h3>Purchase History</h3>
+            <div id="purchase-history-list" class="report-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Product</th>
+                            <th>Supplier</th>
+                            <th>Quantity</th>
+                            <th>Unit Cost</th>
+                            <th>Total Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="sales" class="page-content">
+            <h2>💰 Record Sale</h2>
+            <div class="controls-bar">
+                <button id="record-sale-btn" class="action-btn primary-btn"><i class="material-icons">sell</i> Record Sale</button>
+            </div>
+            <h3>Sales History</h3>
+            <div id="sales-history-list" class="report-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Total Sale</th>
+                            <th>Customer</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="reports" class="page-content">
+            <h2>📈 Reports</h2>
+
+            <div class="report-card">
+                <h3>Low Stock Report</h3>
+                <div id="report-low-stock" class="report-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Current Stock</th>
+                                <th>Reorder Level</th>
+                                <th>Supplier</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <h3>Sales Summary by Date Range</h3>
+                <div class="controls-bar report-controls">
+                    <label for="sales-report-start">Start Date:</label>
+                    <input type="date" id="sales-report-start">
+                    <label for="sales-report-end">End Date:</label>
+                    <input type="date" id="sales-report-end">
+                    <button id="generate-sales-report-btn" class="action-btn secondary-btn">Generate Report</button>
+                </div>
+                <div id="sales-summary-output" class="report-table-container">
+                    </div>
+            </div>
+
+            <div class="report-card">
+                <h3>Purchase History Report</h3>
+                <div id="report-purchase-history" class="report-table-container">
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-modal-btn">&times;</span>
+            <h3 id="modal-title"></h3>
+            <form id="modal-form">
+                </form>
+        </div>
+    </div>
+
+    <div id="receipt-modal" class="modal">
+        <div class="modal-content receipt-content">
+            <span class="close-btn" id="close-receipt-btn">&times;</span>
+            <div id="receipt-details">
+                </div>
+            <button class="print-btn" onclick="window.print()"><i class="material-icons">print</i> Print Receipt</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
